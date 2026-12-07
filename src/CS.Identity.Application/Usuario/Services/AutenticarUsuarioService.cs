@@ -25,6 +25,6 @@ public class AutenticarUsuarioService
             throw new DomainException("Credenciais inválidas");
 
         var token = _tokenProvider.GerarToken(usuario);
-        return new AuthResponseDto(token, usuario.Email.Value, usuario.Role.ToString(), usuario.Id);
+        return new AuthResponseDto(token, usuario.Email.Value, usuario.Role.ToString(), usuario.Id, versao: 1);
     }
 }
